@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breath Garden</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="garden" aria-hidden="true"></canvas>
+
+<section id="consent" class="panel" role="dialog" aria-labelledby="c-title">
+  <h1 id="c-title">Breath Garden</h1>
+  <p class="lede">Follow the glowing orb with your breath. Every calm breath you take in time with it opens a flower.</p>
+  <div class="facts">
+    <h2>Before we start: your camera</h2>
+    <ul>
+      <li>Breath Garden reads your <b>breathing</b> and <b>pulse</b> from your webcam using the Presage SmartSpectra SDK, only while you play.</li>
+      <li>The camera turns on only when you press <b>Start camera</b>, and turns off when you press <b>Stop</b> or close this page.</li>
+      <li>Breath Garden saves nothing: no video, no images, no numbers. Your garden lives in this page and is gone when you close it.</li>
+      <li>The SDK signs in to Presage's server with the app's API key (to validate the key and count usage). Breath Garden turns the SDK's optional telemetry <b>off</b>. Details: Presage's <a href="https://smartspectra.presagetech.com/docs/telemetry-and-privacy" target="_blank" rel="noopener">Telemetry and Privacy</a> page and <a href="https://api.physiology.presagetech.com/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a>.</li>
+      <li>This is a relaxation game, not a medical device. Numbers on screen are for fun and feedback only.</li>
+    </ul>
+  </div>
+  <label class="row">Rhythm
+    <select id="rate" aria-label="breaths per minute">
+      <option value="follow" selected>Follow me (start at my pace, slow down gently)</option>
+      <option value="7">7 breaths per minute</option>
+      <option value="6">6 breaths per minute</option>
+      <option value="5">5 breaths per minute</option>
+    </select>
+  </label>
+  <label class="row"><input type="checkbox" id="calm"> Calm visuals (less motion)</label>
+  <div class="buttons">
+    <button id="go-camera" class="primary">I agree, start camera</button>
+    <button id="go-replay">Try a demo without a camera</button>
+  </div>
+  <p class="small">Demo mode plays a synthetic breathing recording (no real person) so you can see how the game works.</p>
+</section>
+
+<div id="hud" hidden>
+  <div id="cue" aria-live="polite">Breathe in</div>
+  <div id="hint" role="status" hidden></div>
+  <div class="stats">
+    <div><span class="k">Flowers</span><span id="s-flowers" class="v">0</span></div>
+    <div><span class="k">Breaths in rhythm</span><span id="s-rhythm" class="v">0 / 0</span></div>
+    <div><span class="k">Your breathing</span><span id="s-br" class="v">...</span></div>
+    <div><span class="k">Guide</span><span id="s-guide" class="v">...</span></div>
+    <div><span class="k">Pulse (fireflies)</span><span id="s-hr" class="v">...</span></div>
+  </div>
+  <div id="src" class="badge"></div>
+  <button id="stop" class="stop">Stop</button>
+</div>
+
+<section id="summary" class="panel" hidden role="dialog" aria-labelledby="s-title">
+  <h1 id="s-title">Your garden</h1>
+  <p id="sum-text"></p>
+  <div class="buttons"><button id="again" class="primary">Play again</button></div>
+</section>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "breath-garden",
+  "version": "0.1.0",
+  "description": "A calm breathing game: your live breathing (Presage SmartSpectra SDK) grows a garden.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "replay": "node tools/make_replay.mjs",
+    "smoke": "node tools/smoke_sdk.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
